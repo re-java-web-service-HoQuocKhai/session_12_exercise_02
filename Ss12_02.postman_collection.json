@@ -1,0 +1,250 @@
+{
+  "info": {
+    "_postman_id": "f19be9bb-7c78-45d2-b155-b12ac9437dbf",
+    "name": "Ss12_02",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53552436",
+    "_collection_link": "https://go.postman.co/collection/53552436-f19be9bb-7c78-45d2-b155-b12ac9437dbf?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "TC01 - POST Tạo mới khóa học (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.test(\"Response has course object with id\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"id\");",
+              "});",
+              "pm.test(\"Response has correct courseName\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.courseName).to.eql(\"Java Spring Boot Masterclass\");",
+              "});",
+              "pm.test(\"Response has correct instructor\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.instructor).to.eql(\"Nguyen Van A\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"courseName\":\"Java Spring Boot Masterclass\",\"instructor\":\"Nguyen Van A\",\"durationHours\":40,\"fee\":2500000.0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/courses",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST http://localhost:8080/api/courses -H \"Content-Type: application/json\" -d '{\"courseName\":\"Java Spring Boot Masterclass\",\"instructor\":\"Nguyen Van A\",\"durationHours\":40,\"fee\":2500000.0}'"
+      },
+      "response": []
+    },
+    {
+      "name": "TC02 - GET Lấy toàn bộ danh sách (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response is an array\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/courses",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses"
+          ]
+        },
+        "description": "Generated from cURL: curl -X GET http://localhost:8080/api/courses"
+      },
+      "response": []
+    },
+    {
+      "name": "TC03 - PUT Cập nhật khóa học (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response has updated courseName\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.courseName).to.eql(\"Java Spring Boot Masterclass (Update 2024)\");",
+              "});",
+              "pm.test(\"Response has updated durationHours\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.durationHours).to.eql(45);",
+              "});",
+              "pm.test(\"Response has updated fee\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.fee).to.eql(3000000.0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"courseName\":\"Java Spring Boot Masterclass (Update 2024)\",\"instructor\":\"Nguyen Van A\",\"durationHours\":45,\"fee\":3000000.0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/courses/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses",
+            "1"
+          ]
+        },
+        "description": "Generated from cURL: curl -X PUT http://localhost:8080/api/courses/1 -H \"Content-Type: application/json\" -d '{\"courseName\":\"Java Spring Boot Masterclass (Update 2024)\",\"instructor\":\"Nguyen Van A\",\"durationHours\":45,\"fee\":3000000.0}'"
+      },
+      "response": []
+    },
+    {
+      "name": "TC04 - GET Khóa học ID không tồn tại (404 Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404 Not Found\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "pm.test(\"WARN log expected: Không tìm thấy Course với ID: 999\", function () {",
+              "    // Kỳ vọng Console: CourseService in log WARN \"Không tìm thấy Course với ID: 999\"",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/courses/999",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses",
+            "999"
+          ]
+        },
+        "description": "Generated from cURL: curl -X GET http://localhost:8080/api/courses/999"
+      },
+      "response": []
+    },
+    {
+      "name": "TC05 - GET ID âm gây RuntimeException (500 Internal Server Error)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 500 Internal Server Error\", function () {",
+              "    pm.response.to.have.status(500);",
+              "});",
+              "pm.test(\"ERROR log expected: ID khóa học không được là số âm\", function () {",
+              "    // Kỳ vọng Console: CourseController in log ERROR \"Lỗi RuntimeException xảy ra tại getCourseById: ID khóa học không được là số âm!\"",
+              "    pm.response.to.have.status(500);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/courses/-5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses",
+            "-5"
+          ]
+        },
+        "description": "Generated from cURL: curl -X GET http://localhost:8080/api/courses/-5"
+      },
+      "response": []
+    }
+  ]
+}
